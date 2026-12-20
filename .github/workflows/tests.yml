@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check (bash -n)
+        run: for f in install.sh uninstall.sh lib/common.sh tests/run.sh tests/mockbin/npx; do bash -n "$f"; done
+      - name: Settings helper loads
+        run: node --check extras/merge-settings.js
+      - name: Offline test suite (fresh installs, modules, migration, updates, uninstall; all three agents)
+        run: bash tests/run.sh

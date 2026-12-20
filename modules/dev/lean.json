@@ -1,0 +1,20 @@
+{
+  "skillOverrides": {
+    "codebase-design": "name-only",
+    "domain-modeling": "name-only",
+    "prototype": "name-only",
+    "tdd": "name-only",
+    "diagnosing-bugs": "name-only",
+    "code-review": "name-only",
+    "pr": "name-only",
+    "verification-before-completion": "name-only",
+    "dispatching-parallel-agents": "name-only",
+    "git-guardrails-claude-code": "name-only",
+    "wizard": "name-only",
+    "supabase-postgres-best-practices": "name-only",
+    "prisma-client-api": "name-only",
+    "prisma-cli": "name-only",
+    "skill-creator": "name-only",
+    "mcp-builder": "name-only"
+  }
+}

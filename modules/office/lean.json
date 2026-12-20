@@ -1,0 +1,8 @@
+{
+  "skillOverrides": {
+    "docx": "name-only",
+    "xlsx": "name-only",
+    "pptx": "name-only",
+    "pdf": "name-only"
+  }
+}

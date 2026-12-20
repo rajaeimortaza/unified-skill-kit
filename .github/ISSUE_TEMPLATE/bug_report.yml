@@ -1,0 +1,44 @@
+name: Bug report
+description: The installer, uninstaller or a router didn't do what it should.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      placeholder: "2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Antigravity, Codex]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows (Git Bash), Windows (WSL), macOS, Ubuntu / Debian, Other Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Paste the output. Remove anything private (paths with your name, tokens).
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `bash install.sh --agent <agent> --check`
+      render: text

@@ -1,0 +1,6 @@
+# Skills an earlier kit version installed for this module and that the module no longer uses.
+# install.sh removes them when it installs or updates this module. One skill name per line.
+
+# 2.1: remotion-best-practices now carries Remotion's rendering and captions guides itself.
+remotion-captions
+remotion-render

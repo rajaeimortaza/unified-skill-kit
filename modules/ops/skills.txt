@@ -1,0 +1,38 @@
+# ops module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.1).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/ops-router/CATALOG.md.
+# Everything in this module is defensive / authorized-operations oriented (see the ops rules in the rules block).
+
+# Network management
+affaan-m/ecc                           network-config-validation
+affaan-m/ecc                           network-interface-health
+affaan-m/ecc                           network-bgp-diagnostics
+bagelhole/devops-security-agent-skills dns-management
+bagelhole/devops-security-agent-skills firewall-config
+bagelhole/devops-security-agent-skills ssl-tls-management
+bagelhole/devops-security-agent-skills vpn-setup
+
+# Server management
+bagelhole/devops-security-agent-skills linux-administration
+bagelhole/devops-security-agent-skills windows-server
+bagelhole/devops-security-agent-skills ssh-configuration
+bagelhole/devops-security-agent-skills backup-recovery
+dolutech/dolu-agents-skills            webserver-configuration
+affaan-m/ecc                           docker-patterns
+affaan-m/ecc                           kubernetes-patterns
+
+# Monitoring and incident response
+bagelhole/devops-security-agent-skills prometheus-grafana
+bagelhole/devops-security-agent-skills incident-response
+
+# Security management and hardening (defensive)
+bagelhole/devops-security-agent-skills linux-hardening
+bagelhole/devops-security-agent-skills windows-hardening
+bagelhole/devops-security-agent-skills cis-benchmarks
+dolutech/dolu-agents-skills            server-hardening
+bagelhole/devops-security-agent-skills vulnerability-scanning
+bagelhole/devops-security-agent-skills dependency-scanning
+trailofbits/skills                     semgrep
+bagelhole/devops-security-agent-skills threat-modeling
+bagelhole/devops-security-agent-skills sops-encryption
+

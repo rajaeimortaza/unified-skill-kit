@@ -1,0 +1,25 @@
+# writing module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.2).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/writing-router/CATALOG.md.
+
+# Articles and essays (Matt Pocock; you type these, e.g. /writing-shape)
+mattpocock/skills                      writing-fragments
+mattpocock/skills                      writing-shape
+mattpocock/skills                      writing-beats
+
+# Copy and editing
+coreyhaines31/marketingskills          copywriting
+coreyhaines31/marketingskills          copy-editing
+coreyhaines31/marketingskills          content-strategy
+coreyhaines31/marketingskills          social
+
+# Documents and workplace writing
+anthropics/skills                      doc-coauthoring
+anthropics/skills                      internal-comms
+
+# Career: resume, cover letter, LinkedIn, interviews
+paramchoudhary/resumeskills            resume-tailor
+paramchoudhary/resumeskills            resume-ats-optimizer
+paramchoudhary/resumeskills            cover-letter-generator
+paramchoudhary/resumeskills            linkedin-profile-optimizer
+paramchoudhary/resumeskills            interview-prep-generator

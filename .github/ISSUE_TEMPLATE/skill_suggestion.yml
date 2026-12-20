@@ -1,0 +1,25 @@
+name: Suggest a skill or a field
+description: A skill that should be in the kit, or one that should go.
+labels: [skill-suggestion]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and repository
+      placeholder: owner/repo, skill-name
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [design, ops, video, dev, writing, business, office, knowledge, core, new field]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs (or why it should go)
+      description: Adoption (installs on skills.sh), what it does better than what's in the kit, and confirmation that it works with no account, API key or payment.
+    validations:
+      required: true

@@ -1,0 +1,1 @@
+- Business, real-world actions: never spend money, buy ads, sign up for a service, send emails or messages to real people, or publish anything without my explicit OK. Draft it and show me instead.

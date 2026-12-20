@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Mock of `npx -y skills@latest add|remove ...`, modelled on the skills CLI 1.11:
+# - global installs keep the real files in ~/.agents/skills (canonical) and link agent folders to them
+# - codex reads the canonical folder directly
+# - remove drops the agent's link and keeps the canonical copy while another agent still uses it
+# MOCK_ERA=old reproduces the CLI before Dec 10, 2026: antigravity linked into ~/.gemini/antigravity/skills.
+# MOCK_FAIL_ONE="repo/skill" makes that one install fail. Calls are logged to $MOCK_LOG.
+echo "npx $*" >> "${MOCK_LOG:-/dev/null}"
+args=()
+for a in "$@"; do case "$a" in -y|skills@latest|skills) ;; *) args+=("$a") ;; esac; done
+set -- "${args[@]}"
+cmd="$1"; shift
+global=0; agent=""; skill=""; copy=0; repo=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -g) global=1 ;;
+    -a) shift; agent="$1" ;;
+    --skill) shift; skill="$1" ;;
+    --copy) copy=1 ;;
+    -*) ;;
+    *) if [ "$cmd" = "add" ] && [ -z "$repo" ]; then repo="$1"; elif [ "$cmd" = "remove" ] && [ -z "$skill" ]; then skill="$1"; fi ;;
+  esac
+  shift
+done
+[ -n "$agent" ] && [ -n "$skill" ] || { echo "mock: need -a and a skill" >&2; exit 4; }
+if [ "$global" -eq 1 ]; then base="$HOME"; else base="$PWD"; fi
+canon="$base/.agents/skills"
+lock="$base/.agents/.mock-lock"
+case "$agent" in
+  claude-code) if [ "$global" -eq 1 ]; then adir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"; else adir="$PWD/.claude/skills"; fi ;;
+  codex) adir="$canon" ;;
+  antigravity)
+    if [ "$global" -eq 0 ]; then adir="$canon"
+    elif [ "${MOCK_ERA:-new}" = "old" ]; then adir="$HOME/.gemini/antigravity/skills"
+    else adir="$HOME/.gemini/config/skills"; fi ;;
+  *) echo "mock: unknown agent $agent" >&2; exit 6 ;;
+esac
+mkdir -p "$base/.agents"; touch "$lock"
+case "$cmd" in
+  add)
+    [ "${MOCK_FAIL_ONE:-}" = "$repo/$skill" ] && { echo "mock: failing $repo/$skill" >&2; exit 1; }
+    mkdir -p "$canon/$skill"
+    printf -- '---\nname: %s\ndescription: mock of %s\n---\n' "$skill" "$repo" > "$canon/$skill/SKILL.md"
+    if [ "$adir" != "$canon" ]; then
+      mkdir -p "$adir"; rm -rf "$adir/$skill"
+      if [ "$copy" -eq 1 ]; then cp -R "$canon/$skill" "$adir/$skill"; else ln -s "$canon/$skill" "$adir/$skill"; fi
+    fi
+    grep -qx "$skill $agent" "$lock" || echo "$skill $agent" >> "$lock"
+    ;;
+  remove)
+    grep -qx "$skill $agent" "$lock" || { [ -e "$adir/$skill" ] || { echo "mock: $skill not installed for $agent" >&2; exit 1; }; }
+    [ "$adir" != "$canon" ] && rm -rf "$adir/$skill"
+    grep -vx "$skill $agent" "$lock" > "$lock.t"; mv "$lock.t" "$lock"
+    if ! grep -q "^$skill " "$lock"; then rm -rf "$canon/$skill"; fi
+    ;;
+  *) echo "mock: unsupported $cmd" >&2; exit 3 ;;
+esac
+exit 0

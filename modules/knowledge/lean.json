@@ -1,0 +1,9 @@
+{
+  "skillOverrides": {
+    "research": "name-only",
+    "grilling": "name-only",
+    "obsidian-markdown": "name-only",
+    "obsidian-bases": "name-only",
+    "obsidian-cli": "name-only"
+  }
+}

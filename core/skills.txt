@@ -1,0 +1,9 @@
+# Core skills, installed with any module (prompts and token use). Free.
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+
+mattpocock/skills                      writing-for-agents
+juliusbrussee/caveman                  caveman
+juliusbrussee/caveman                  ultracave
+mattpocock/skills                      handoff
+affaan-m/ecc                           context-budget
+vercel-labs/skills                     find-skills

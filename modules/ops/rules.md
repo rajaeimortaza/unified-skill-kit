@@ -1,0 +1,2 @@
+- Ops, authorized scope only: only work on systems I run or am authorized to test. Before scanning, connecting to, or changing any remote or shared host, confirm scope with me. Never write exploit code, malware, or intrusion tooling.
+- Ops, change safety: assess read-only first. Before any change that could take a service down or lock me out (firewall, SSH, users, kernel, package removal, certificates), tell me what will change, make it reversible, then verify. Get my OK for destructive steps. Never pipe a remote script straight into a shell.

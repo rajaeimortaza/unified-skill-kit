@@ -1,0 +1,1 @@
+- Writing, truthfulness: never invent facts, quotes, statistics, sources or credentials. In resumes, cover letters and profiles use only experience I gave you; mark anything you estimated.

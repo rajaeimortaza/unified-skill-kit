@@ -1,0 +1,9 @@
+# office module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.2).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/office-router/CATALOG.md.
+
+# Office files (Anthropic)
+anthropics/skills                      docx
+anthropics/skills                      xlsx
+anthropics/skills                      pptx
+anthropics/skills                      pdf

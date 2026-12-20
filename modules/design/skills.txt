@@ -1,0 +1,41 @@
+# design module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.1).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/design-router/CATALOG.md.
+
+# Lead design direction (the router picks exactly one per project)
+anthropics/skills                      frontend-design
+leonxlnx/taste-skill                   design-taste-frontend
+nextlevelbuilder/ui-ux-pro-max-skill   ui-ux-pro-max
+pbakaus/impeccable                     impeccable
+
+# Exploration
+mattpocock/skills                      prototype
+
+# Motion and interaction (web)
+emilkowalski/skills                    emil-design-eng
+emilkowalski/skills                    apple-design
+emilkowalski/skills                    review-animations
+emilkowalski/skills                    animation-performance
+
+# Web stack
+vercel-labs/agent-skills               vercel-react-best-practices
+vercel-labs/agent-skills               vercel-composition-patterns
+shadcn-ui/ui                           shadcn
+wshobson/agents                        tailwind-design-system
+vercel-labs/agent-skills               vercel-react-view-transitions
+GoogleChrome/modern-web-guidance       modern-web-guidance
+
+# Mobile (Expo / React Native)
+vercel-labs/agent-skills               vercel-react-native-skills
+expo/skills                            expo-native-ui
+expo/skills                            expo-ui
+expo/skills                            expo-animation
+expo/skills                            expo-router
+
+# Review and verification
+vercel-labs/agent-skills               web-design-guidelines
+emilkowalski/skills                    break-ui
+coreyhaines31/marketingskills          seo-audit
+vercel-labs/agent-browser              agent-browser
+anthropics/skills                      webapp-testing
+

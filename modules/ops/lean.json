@@ -1,0 +1,29 @@
+{
+  "skillOverrides": {
+    "network-config-validation": "name-only",
+    "network-interface-health": "name-only",
+    "network-bgp-diagnostics": "name-only",
+    "dns-management": "name-only",
+    "firewall-config": "name-only",
+    "ssl-tls-management": "name-only",
+    "vpn-setup": "name-only",
+    "linux-administration": "name-only",
+    "windows-server": "name-only",
+    "ssh-configuration": "name-only",
+    "backup-recovery": "name-only",
+    "webserver-configuration": "name-only",
+    "docker-patterns": "name-only",
+    "kubernetes-patterns": "name-only",
+    "prometheus-grafana": "name-only",
+    "incident-response": "name-only",
+    "linux-hardening": "name-only",
+    "server-hardening": "name-only",
+    "windows-hardening": "name-only",
+    "cis-benchmarks": "name-only",
+    "vulnerability-scanning": "name-only",
+    "dependency-scanning": "name-only",
+    "threat-modeling": "name-only",
+    "sops-encryption": "name-only",
+    "semgrep": "name-only"
+  }
+}

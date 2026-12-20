@@ -1,0 +1,41 @@
+# business module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.2).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/business-router/CATALOG.md.
+# All from coreyhaines31/marketingskills, the most installed marketing and sales set on skills.sh.
+
+# Foundation and research
+coreyhaines31/marketingskills          product-marketing
+coreyhaines31/marketingskills          customer-research
+coreyhaines31/marketingskills          competitor-profiling
+coreyhaines31/marketingskills          competitors
+
+# Strategy and commercialization
+coreyhaines31/marketingskills          marketing-plan
+coreyhaines31/marketingskills          marketing-ideas
+coreyhaines31/marketingskills          marketing-psychology
+coreyhaines31/marketingskills          offers
+coreyhaines31/marketingskills          pricing
+coreyhaines31/marketingskills          launch
+
+# Conversion and retention
+coreyhaines31/marketingskills          cro
+coreyhaines31/marketingskills          ab-testing
+coreyhaines31/marketingskills          onboarding
+coreyhaines31/marketingskills          churn-prevention
+coreyhaines31/marketingskills          emails
+
+# Sales and growth
+coreyhaines31/marketingskills          cold-email
+coreyhaines31/marketingskills          sales-enablement
+coreyhaines31/marketingskills          lead-magnets
+coreyhaines31/marketingskills          referrals
+coreyhaines31/marketingskills          community-marketing
+coreyhaines31/marketingskills          public-relations
+coreyhaines31/marketingskills          free-tools
+
+# Search and copy (copywriting, copy-editing and seo-audit are shared with other modules)
+coreyhaines31/marketingskills          seo-audit
+coreyhaines31/marketingskills          ai-seo
+coreyhaines31/marketingskills          programmatic-seo
+coreyhaines31/marketingskills          copywriting
+coreyhaines31/marketingskills          copy-editing

@@ -1,0 +1,31 @@
+{
+  "skillOverrides": {
+    "product-marketing": "name-only",
+    "customer-research": "name-only",
+    "competitor-profiling": "name-only",
+    "competitors": "name-only",
+    "marketing-plan": "name-only",
+    "marketing-ideas": "name-only",
+    "marketing-psychology": "name-only",
+    "offers": "name-only",
+    "pricing": "name-only",
+    "launch": "name-only",
+    "cro": "name-only",
+    "ab-testing": "name-only",
+    "onboarding": "name-only",
+    "churn-prevention": "name-only",
+    "emails": "name-only",
+    "cold-email": "name-only",
+    "sales-enablement": "name-only",
+    "lead-magnets": "name-only",
+    "referrals": "name-only",
+    "community-marketing": "name-only",
+    "public-relations": "name-only",
+    "free-tools": "name-only",
+    "seo-audit": "name-only",
+    "ai-seo": "name-only",
+    "programmatic-seo": "name-only",
+    "copywriting": "name-only",
+    "copy-editing": "name-only"
+  }
+}

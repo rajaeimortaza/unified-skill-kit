@@ -1,0 +1,31 @@
+{
+  "skillOverrides": {
+    "frontend-design": "name-only",
+    "design-taste-frontend": "name-only",
+    "ui-ux-pro-max": "name-only",
+    "impeccable": "name-only",
+    "prototype": "name-only",
+    "emil-design-eng": "name-only",
+    "apple-design": "name-only",
+    "vercel-react-best-practices": "name-only",
+    "vercel-composition-patterns": "name-only",
+    "shadcn": "name-only",
+    "tailwind-design-system": "name-only",
+    "vercel-react-native-skills": "name-only",
+    "expo-native-ui": "name-only",
+    "expo-ui": "name-only",
+    "expo-animation": "name-only",
+    "expo-router": "name-only",
+    "web-design-guidelines": "name-only",
+    "seo-audit": "name-only",
+    "agent-browser": "name-only",
+    "webapp-testing": "name-only",
+    "accessibility": "name-only",
+    "security-review": "name-only",
+    "verification-loop": "name-only",
+    "animation-performance": "name-only",
+    "vercel-react-view-transitions": "name-only",
+    "modern-web-guidance": "name-only",
+    "break-ui": "name-only"
+  }
+}

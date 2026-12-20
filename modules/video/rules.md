@@ -1,0 +1,2 @@
+- Video, never overwrite my source media: treat my footage, audio and images as read-only, work on copies, and render to new files. Keep a high-quality master of the final cut.
+- Video, rights and consent: only use media, fonts and music I own or am licensed for. Flag third-party copyrighted material or a recognizable person, and don't fabricate a real person's face or voice.

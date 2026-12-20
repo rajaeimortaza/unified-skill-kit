@@ -1,0 +1,14 @@
+# Shell scripts must keep LF line endings, also when cloned on Windows.
+*.sh            text eol=lf
+tests/mockbin/* text eol=lf
+*.md            text eol=lf
+*.txt           text eol=lf
+*.json          text eol=lf
+*.js            text eol=lf
+*.zip           binary
+*.png           binary
+
+# Left out of release archives (git archive).
+.github         export-ignore
+tests           export-ignore
+.gitattributes  export-ignore

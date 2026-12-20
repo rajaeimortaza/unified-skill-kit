@@ -1,0 +1,38 @@
+# dev module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.2).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/dev-router/CATALOG.md.
+
+# Planning and specs (Matt Pocock; you type these, e.g. /grill-me)
+mattpocock/skills                      setup-matt-pocock-skills
+mattpocock/skills                      grill-me
+mattpocock/skills                      grill-with-docs
+mattpocock/skills                      to-spec
+mattpocock/skills                      to-tickets
+mattpocock/skills                      implement
+mattpocock/skills                      wayfinder
+mattpocock/skills                      triage
+
+# Design and architecture
+mattpocock/skills                      codebase-design
+mattpocock/skills                      domain-modeling
+mattpocock/skills                      improve-codebase-architecture
+mattpocock/skills                      prototype
+
+# Build, test, debug, review
+mattpocock/skills                      tdd
+mattpocock/skills                      diagnosing-bugs
+mattpocock/skills                      code-review
+mattpocock/skills                      pr
+obra/superpowers                       verification-before-completion
+obra/superpowers                       dispatching-parallel-agents
+mattpocock/skills                      git-guardrails-claude-code
+mattpocock/skills                      wizard
+
+# Databases
+supabase/agent-skills                  supabase-postgres-best-practices
+prisma/skills                          prisma-client-api
+prisma/skills                          prisma-cli
+
+# Building skills and tools for agents
+anthropics/skills                      skill-creator
+anthropics/skills                      mcp-builder

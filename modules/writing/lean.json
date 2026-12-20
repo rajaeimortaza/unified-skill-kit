@@ -1,0 +1,15 @@
+{
+  "skillOverrides": {
+    "copywriting": "name-only",
+    "copy-editing": "name-only",
+    "content-strategy": "name-only",
+    "social": "name-only",
+    "doc-coauthoring": "name-only",
+    "internal-comms": "name-only",
+    "resume-tailor": "name-only",
+    "resume-ats-optimizer": "name-only",
+    "cover-letter-generator": "name-only",
+    "linkedin-profile-optimizer": "name-only",
+    "interview-prep-generator": "name-only"
+  }
+}

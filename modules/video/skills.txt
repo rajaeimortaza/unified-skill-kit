@@ -1,0 +1,46 @@
+# video module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.1).
+# One skill per line:   <repo>   <skill-name>   [fallback-repo]
+# Every skill here is free: no account, API key or payment. Purposes and costs: skills/video-router/CATALOG.md.
+
+# Editing and assembly
+n0an/ffmpeg-skill                      ffmpeg
+damionrashford/media-os                ffmpeg-cut-concat
+damionrashford/media-os                media-scenedetect
+damionrashford/media-os                otio-convert
+
+# Color
+damionrashford/media-os                ffmpeg-lut-grade
+damionrashford/media-os                ffmpeg-hdr-color
+
+# Sound
+damionrashford/media-os                ffmpeg-audio-fx
+damionrashford/media-os                ffmpeg-denoise-restore
+damionrashford/media-os                media-ffmpeg-normalize
+damionrashford/media-os                media-sox
+damionrashford/media-os                media-demucs
+
+# Subtitles and captions
+damionrashford/media-os                media-whisper
+damionrashford/media-os                media-subtitle-sync
+damionrashford/media-os                ffmpeg-subtitles
+
+# Visual effects
+damionrashford/media-os                ffmpeg-chromakey
+damionrashford/media-os                ffmpeg-stabilize
+damionrashford/media-os                media-matte
+
+# Motion graphics
+remotion-dev/skills                    remotion-best-practices
+affaan-m/ecc                           manim-video
+adithya-s-k/manim_skill                manimce-best-practices
+heygen-com/hyperframes                 hyperframes
+heygen-com/hyperframes                 hyperframes-cli
+
+# Animation (2D/3D)
+terminalskills/skills                  blender-scripting
+terminalskills/skills                  blender-animation
+
+# Delivery and quality control
+damionrashford/media-os                ffmpeg-transcode
+damionrashford/media-os                ffmpeg-quality
+
