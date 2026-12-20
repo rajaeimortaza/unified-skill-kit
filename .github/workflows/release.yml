@@ -1,0 +1,46 @@
+name: release
+
+# Run from the Actions tab ("release" > "Run workflow") after bumping KIT_VERSION in
+# lib/common.sh and adding the version's section to CHANGELOG.md. It runs the tests,
+# tags v<version>.0, builds the zip with git archive and publishes the release with
+# that version's changelog section as notes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Mark as a pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: bash tests/run.sh
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          ver=$(sed -n 's/^KIT_VERSION="\(.*\)"$/\1/p' lib/common.sh)
+          [ -n "$ver" ] || { echo "KIT_VERSION not found in lib/common.sh"; exit 1; }
+          tag="v${ver}.0"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "Release $tag already exists."; exit 1; fi
+          zip="unified-skill-kit-${ver}.zip"
+          git archive --format=zip --prefix=unified-skill-kit/ -o "$zip" HEAD
+          awk -v v="$ver" 'index($0, "## " v " ") == 1 { f = 1; next } f && /^## / { exit } f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "No CHANGELOG.md section for $ver"; exit 1; }
+          printf '\n---\n**Install:** unzip, then `bash install.sh --agent claude-code` (or `--agent codex`, `--agent antigravity`). Already installed? Run the same command again; it updates in place. Full guide: [docs/GUIDE.md](https://github.com/%s/blob/%s/docs/GUIDE.md).\n' "$GITHUB_REPOSITORY" "$tag" >> notes.md
+          flag=""; [ "$PRERELEASE" = "true" ] && flag="--prerelease"
+          gh release create "$tag" "$zip" --target "$GITHUB_SHA" --title "Unified Skill Kit ${ver}" --notes-file notes.md $flag

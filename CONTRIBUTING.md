@@ -28,6 +28,12 @@ bash tests/run.sh
 
 The suite runs offline: `tests/mockbin/npx` stands in for the skills CLI, and `tests/fixtures/` holds the older kits used for the migration and update tests. Expected counts come from the manifests. GitHub Actions runs the same suite on every push and pull request.
 
+## Releasing (maintainers)
+
+1. Bump `KIT_VERSION` in `lib/common.sh` and the version lines in the installer headers.
+2. Add a `## <version> (<date>): <title>` section at the top of CHANGELOG.md.
+3. Merge to `main`, then run **Actions > release > Run workflow**. It runs the tests, tags `v<version>.0`, builds the zip and publishes the release with that changelog section.
+
 ## Style
 
 - Shell: bash 3.2 compatible (macOS), no GNU-only flags in the scripts, `bash -n` clean.
