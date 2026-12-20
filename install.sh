@@ -455,14 +455,31 @@ item "Modules: $MODULES"
 if [ "$DRY_RUN" -eq 1 ]; then say ""; say "Dry run finished. Run without --dry-run to install."; exit 0; fi
 
 say ""; say "Next:"
+# An example request for the first installed module.
+first_mod="${MODULES%% *}"
+case "$first_mod" in
+  design)    ex="plan only: landing page for a bakery" ;;
+  ops)       ex="plan only: harden SSH on my Ubuntu server" ;;
+  video)     ex="plan only: cut a 60-second highlight from interview.mp4" ;;
+  dev)       ex="plan only: add password reset to this app" ;;
+  writing)   ex="tailor resume.md to the job posting in job.txt" ;;
+  business)  ex="plan only: launch plan and pricing for my app" ;;
+  office)    ex="make an Excel budget with formulas from budget.csv" ;;
+  knowledge) ex="research with sources: is SQLite fine for a small web app?" ;;
+  *)         ex="plan only: <your task>" ;;
+esac
+others=""
+for m in $MODULES; do [ "$m" = "$first_mod" ] || others="$others, $m-router"; done
+others="${others#, }"
 case "$AGENT" in
   claude-code) item "1. Start Claude Code (or /reload-skills in an open session) and type /skills."
-               item "2. Try:  /design-router plan only: landing page for a bakery   (or /ops-router, /video-router)" ;;
+               item "2. Try:  /$first_mod-router $ex" ;;
   antigravity) item "1. Restart Antigravity (or open a new conversation) so it loads the skills and GEMINI.md."
-               item "2. Try:  Use the design-router skill, plan only: landing page for a bakery" ;;
+               item "2. Try:  Use the $first_mod-router skill: $ex" ;;
   codex)       item "1. Start a new Codex session so it loads the skills and AGENTS.md."
-               item "2. Try:  \$design-router plan only: landing page for a bakery" ;;
+               item "2. Try:  \$$first_mod-router $ex" ;;
 esac
+[ -n "$others" ] && item "   Also installed: $others. Or just describe the task; the rules pick the router."
 item "3. Check any time: bash install.sh --agent $AGENT --check"
 
 if [ -n "$FAILED" ] || [ -n "$UNVERIFIED" ] || [ -n "$LOCAL_FAILED" ] || [ "$OTHER_FAILED" -ne 0 ]; then exit 1; fi

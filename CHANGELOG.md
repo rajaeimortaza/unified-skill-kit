@@ -13,6 +13,7 @@ The kit now gathers the best free skills across eight fields. Candidates came fr
 - **core:** find-skills (vercel-labs; the most installed skill on skills.sh), for "is there a skill for X?". It asks before installing anything.
 - Safety lines in the rules block for the new modules: business (no spending, sending or publishing without the user's OK) and writing (no invented facts or credentials).
 - Fresh installs without `--modules` ask which modules to install (Enter = all); `--yes` installs all.
+- The installer's closing hint suggests a first request for a module you actually installed.
 
 ### Changed
 - design, ops and video routers hand work to the new routers when they're installed.
