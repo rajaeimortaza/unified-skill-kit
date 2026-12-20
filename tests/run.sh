@@ -7,8 +7,23 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 KIT="$(cd "$HERE/.." && pwd)"
 T0="$(mktemp -d "${TMPDIR:-/tmp}/usk-tests.XXXXXX")"
 trap 'rm -rf "$T0"' EXIT
+
+# Git Bash on Windows (MSYS) makes `ln -s` copy the target unless native symlinks are
+# turned on, so a skill link made by tests/mockbin/npx can be a plain copy there.
+# linked() accepts a copy only on Windows; elsewhere it insists on a real symlink.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) IS_WINDOWS=1 ;; *) IS_WINDOWS=0 ;; esac
+linked(){ [ -L "$1" ] || { [ "$IS_WINDOWS" = 1 ] && [ -e "$1" ]; }; }
+
+# Fixtures: unzip, or Python's zipfile where unzip isn't installed (some Git Bash setups).
+extract(){
+  if command -v unzip >/dev/null 2>&1; then (cd "$2" && unzip -q "$1")
+  elif command -v python3 >/dev/null 2>&1 && python3 -c 'import zipfile' 2>/dev/null; then python3 -m zipfile -e "$1" "$2"
+  elif command -v python >/dev/null 2>&1; then python -m zipfile -e "$1" "$2"
+  else echo "Need unzip or Python to unpack the test fixtures." >&2; return 1
+  fi
+}
 for z in design-router-kit-1.4 ops-router-kit-1.0 video-router-kit-1.0 unified-skill-kit-2.0; do
-  mkdir -p "$T0/fixtures/$z" && (cd "$T0/fixtures/$z" && unzip -q "$HERE/fixtures/$z.zip") || { echo "missing fixture $z.zip" >&2; exit 2; }
+  mkdir -p "$T0/fixtures/$z" && extract "$HERE/fixtures/$z.zip" "$T0/fixtures/$z" || { echo "missing or unreadable fixture $z.zip" >&2; exit 2; }
 done
 OLD_DESIGN=$(ls "$T0"/fixtures/design-router-kit-1.4/*/install.sh)
 OLD_OPS=$(ls "$T0"/fixtures/ops-router-kit-1.0/*/install.sh)
@@ -75,7 +90,7 @@ bash "$OLD_OPS" --yes >/dev/null 2>&1; r2=$?
 bash "$OLD_VIDEO" --yes >/dev/null 2>&1; r3=$?
 for a in antigravity codex; do bash "$OLD_DESIGN" --agent $a --yes >/dev/null 2>&1; bash "$OLD_OPS" --agent $a --yes >/dev/null 2>&1; bash "$OLD_VIDEO" --agent $a --yes >/dev/null 2>&1; done
 check "old kits installed (setup)" '[ $r1 -eq 0 ] && [ $r2 -eq 0 ] && [ $r3 -eq 0 ] && [ $(grep -c "router:start" "$C/CLAUDE.md") -eq 3 ] && [ $(grep -c "router:start" "$G/GEMINI.md") -eq 3 ] && [ $(grep -c "router:start" "$X/AGENTS.md") -eq 3 ]'
-check "setup: old Antigravity links are in the legacy folder" '[ -L "$G/antigravity/skills/frontend-design" ] && [ -d "$A/design-router" ]'
+check "setup: old Antigravity links are in the legacy folder" 'linked "$G/antigravity/skills/frontend-design" && [ -d "$A/design-router" ]'
 export MOCK_ERA=new
 out="$(bash "$KIT/install.sh" --yes 2>&1)"; rc=$?
 check "Claude Code migration exits 0" '[ $rc -eq 0 ]'
@@ -88,7 +103,7 @@ check "no blank-line pile-up" '! grep -Pzq "\n\n\n" "$C/CLAUDE.md"'
 out="$(bash "$KIT/install.sh" --agent antigravity --yes 2>&1)"; rc=$?
 check "Antigravity migration exits 0" '[ $rc -eq 0 ]'
 check "Antigravity skills now in ~/.gemini/config/skills" '[ -f "$G/config/skills/design-router/SKILL.md" ] && [ -f "$G/config/skills/studio-vfx/SKILL.md" ] && [ -f "$G/config/skills/frontend-design/SKILL.md" ]'
-check "legacy folder emptied of kit skills, backed up" '[ ! -e "$G/antigravity/skills/frontend-design" ] && [ -L "$G/unified-skill-kit/backups/legacy-antigravity-skills/frontend-design" ]'
+check "legacy folder emptied of kit skills, backed up" '[ ! -e "$G/antigravity/skills/frontend-design" ] && linked "$G/unified-skill-kit/backups/legacy-antigravity-skills/frontend-design"'
 check "~/.agents/skills copies kept for Codex" '[ -d "$A/design-router" ] && printf "%s" "$out" | grep -q "Codex reads that folder too"'
 check "GEMINI.md: one block, user text kept" '[ "$(nblocks "$G/GEMINI.md")" -eq 1 ] && noold "$G/GEMINI.md" && head -1 "$G/GEMINI.md" | grep -q "My Gemini rules"'
 out="$(bash "$KIT/install.sh" --agent codex --yes 2>&1)"; rc=$?
@@ -133,7 +148,7 @@ fresh
 mkdir -p "$C"; printf '{ "model": "opus" }\n' > "$C/settings.json"; printf 'Notes\n' > "$C/CLAUDE.md"
 bash "$KIT20/install.sh" --yes --port 2450 --lean >/dev/null 2>&1; r1=$?
 bash "$KIT20/install.sh" --agent codex --modules video --yes >/dev/null 2>&1; r2=$?
-check "2.0 installed (setup)" '[ $r1 -eq 0 ] && [ $r2 -eq 0 ] && grep -q "^version 2.0$" "$C/unified-skill-kit/installed" && [ -L "$C/skills/remotion-render" ] && [ -d "$A/remotion-render" ]'
+check "2.0 installed (setup)" '[ $r1 -eq 0 ] && [ $r2 -eq 0 ] && grep -q "^version 2.0$" "$C/unified-skill-kit/installed" && linked "$C/skills/remotion-render" && [ -d "$A/remotion-render" ]'
 out="$(bash "$KIT/install.sh" --check 2>&1)"
 check "--check from 2.2 lists the new skills as missing and the retired ones as old" 'printf "%s" "$out" | grep -q "MISSING  hyperframes" && printf "%s" "$out" | grep -q "old      remotion-render"'
 out="$(bash "$KIT/install.sh" --yes 2>&1)"; rc=$?

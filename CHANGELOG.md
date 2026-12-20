@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Tests pass under Git Bash on Windows. Git Bash turns `ln -s` into a copy unless native symlinks are enabled, so the three checks that expected a symlink from the stand-in skills CLI (`tests/mockbin/npx`) failed there. They now accept a copy on Windows only and still require a real symlink on Linux and macOS. The installer itself already treated links and copies alike.
+- Tests unpack their fixtures with Python's `zipfile` where `unzip` isn't installed.
+
+### Added
+- CI: a Windows job (`windows-latest`, Git Bash) runs the same steps as the Linux job.
+
 ## 2.2 (Dec 20, 2026): five new fields
 
 The kit now gathers the best free skills across eight fields. Candidates came from the skills.sh all-time leaderboard (Linkly AI's open export, December 2026: the 600 most installed skills, sorted into categories) and GitHub, and were scored on the same scale as before: adoption, security scans, maintainer, cost (must be free), scope-safety and fit.
