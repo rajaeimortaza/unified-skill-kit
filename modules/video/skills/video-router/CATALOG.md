@@ -3,7 +3,7 @@
 Reference for the video-router. The kit has two layers:
 
 - **9 studio aspect skills** (bundled in this kit, one per field of video) — the entry points the router picks. Each plans and sequences the tool skills under it.
-- **26 tool skills** (downloaded from skills.sh/GitHub) that do the actual work, plus the 6 core helpers (prompts, tokens, finding skills).
+- **26 tool skills** (25 downloaded from skills.sh/GitHub, ffmpeg bundled) that do the actual work, plus the 6 core helpers (prompts, tokens, finding skills).
 
 Skills install in `~/.claude/skills/<name>/` for Claude Code, `~/.gemini/config/skills/<name>/` for Antigravity, `~/.agents/skills/<name>/` for Codex (or the project's `.claude/skills/` / `.agents/skills/`). When an entry is unclear, read that skill's SKILL.md.
 
@@ -49,7 +49,7 @@ Each is an independent skill: it can run on its own, and it shares the kit's rul
 ## Tool skills (what the aspect skills run)
 
 ### Editing & assembly
-- **ffmpeg** (n0an/ffmpeg-skill) — vetted FFmpeg command/filter recipes; picks a recipe and adapts it rather than guessing. Avoids GPU encoders when there's no GPU. Since late 2026 it only writes the command and hands running it to a separate "ffmpeg-skill" if one is installed; the kit doesn't add that one, because the media-os skills already run and check renders.
+- **ffmpeg** (n0an/ffmpeg-skill; **bundled in the kit**) — vetted FFmpeg command/filter recipes; picks a recipe and adapts it rather than guessing. Avoids GPU encoders when there's no GPU. Since late 2026 it only writes the command and hands running it to a separate "ffmpeg-skill" if one is installed; the kit doesn't add that one, because the media-os skills already run and check renders. **Why bundled:** upstream's update of 29 Nov 2026 (commit 452914a) left an unquoted `: ` in the SKILL.md description, so the skills CLI rejects the file as invalid YAML and installs nothing. The kit ships that same version with only the description quoted (MIT license file included) and will go back to downloading it once upstream is fixed.
 - **ffmpeg-cut-concat** (media-os) — trim, cut, split, concat; stream-copy when possible, re-encode across cut boundaries.
 - **media-scenedetect** (media-os) — detect shot changes / cut points.
 - **otio-convert** (media-os) — OpenTimelineIO interchange to finish in an NLE.

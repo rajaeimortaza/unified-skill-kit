@@ -106,11 +106,12 @@ record_get() {  # key
   [ -f "$RECORD_FILE" ] || return 0
   awk -v k="$1" '$1 == k { $1 = ""; sub(/^ /, ""); print; exit }' "$RECORD_FILE"
 }
-record_write() {  # modules port lean
+record_write() {  # modules port lean [skills whose download failed]
   [ "${DRY_RUN:-0}" -eq 1 ] && return 0
   mkdir -p "$STATE_DIR" || return 1
   { printf 'version %s\n' "$KIT_VERSION"; printf 'agent %s\n' "$AGENT"; printf 'modules %s\n' "$1"
-    printf 'port %s\n' "$2"; printf 'lean %s\n' "$3"; printf 'kit %s\n' "$KIT_DIR"; } > "$RECORD_FILE"
+    printf 'port %s\n' "$2"; printf 'lean %s\n' "$3"; printf 'kit %s\n' "$KIT_DIR"
+    f="$(printf '%s' "${4:-}" | awk '{$1=$1; print}')"; if [ -n "$f" ]; then printf 'failed %s\n' "$f"; fi; } > "$RECORD_FILE"
 }
 
 # --- rules blocks ----------------------------------------------------------

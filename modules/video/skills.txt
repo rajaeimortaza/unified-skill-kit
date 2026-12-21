@@ -1,9 +1,10 @@
-# video module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.1).
+# video module: skills downloaded from GitHub with the skills CLI (unified skill kit 2.2).
 # One skill per line:   <repo>   <skill-name>   [fallback-repo]
 # Every skill here is free: no account, API key or payment. Purposes and costs: skills/video-router/CATALOG.md.
 
 # Editing and assembly
-n0an/ffmpeg-skill                      ffmpeg
+# ffmpeg (n0an/ffmpeg-skill) ships inside the kit for now: upstream's SKILL.md since 29 Nov 2026
+# has a front-matter error that the skills CLI rejects. See skills/ffmpeg/ and CHANGELOG.md.
 damionrashford/media-os                ffmpeg-cut-concat
 damionrashford/media-os                media-scenedetect
 damionrashford/media-os                otio-convert

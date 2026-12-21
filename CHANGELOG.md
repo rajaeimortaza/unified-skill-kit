@@ -6,6 +6,9 @@
 - Tests pass under Git Bash on Windows. Git Bash turns `ln -s` into a copy unless native symlinks are enabled, so the three checks that expected a symlink from the stand-in skills CLI (`tests/mockbin/npx`) failed there. They now accept a copy on Windows only and still require a real symlink on Linux and macOS. The installer itself already treated links and copies alike.
 - Tests unpack their fixtures with Python's `zipfile` where `unzip` isn't installed.
 
+- **ffmpeg skill failed to install** ("Failed: ffmpeg"). Upstream (n0an/ffmpeg-skill, commit 452914a of 29 Nov 2026) left an unquoted `: ` in its SKILL.md description, so the skills CLI rejects the file as invalid YAML. The kit now ships that version in `modules/video/skills/ffmpeg/` with only the description quoted and the MIT license file, and stops downloading it. Existing installs get the fixed copy on the next `bash install.sh`; the old copy is backed up.
+- `--check` no longer reports a skill as "ok" when its last download failed and an older copy is still in use: it shows **stale** and says so. The installer records failed downloads for this.
+
 ### Added
 - CI: a Windows job (`windows-latest`, Git Bash) runs the same steps as the Linux job.
 

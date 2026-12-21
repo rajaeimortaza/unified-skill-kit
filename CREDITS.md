@@ -2,7 +2,7 @@
 
 The skills in this kit are the work of their authors. The kit doesn't copy them: `install.sh` downloads each one from its own repository with the open-source [`skills`](https://github.com/vercel-labs/skills) CLI, so you always get the author's current version under the author's license. The routers, catalogs, studio skills, installer and tests are this repository's own work (MIT, see [LICENSE](LICENSE)).
 
-**Bundled copies:** three skills from [affaan-m/ecc](https://github.com/affaan-m/ecc) (accessibility, security-review, verification-loop) ship inside the kit, unchanged and with their MIT license file, in `modules/design/skills/`.
+**Bundled copies:** three skills from [affaan-m/ecc](https://github.com/affaan-m/ecc) (accessibility, security-review, verification-loop) ship inside the kit, unchanged and with their MIT license file, in `modules/design/skills/`. [n0an/ffmpeg-skill](https://github.com/n0an/ffmpeg-skill)'s `ffmpeg` ships in `modules/video/skills/ffmpeg/` with its MIT license, unchanged except for quoting its description, because the upstream file currently fails to parse (see CHANGELOG.md).
 
 ## Skill sources (30 repositories, 155 skills)
 
@@ -28,7 +28,7 @@ The skills in this kit are the work of their authors. The kit doesn't copy them:
 | [adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) | MIT | video | manimce-best-practices |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 | design | modern-web-guidance |
 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT | design | design-taste-frontend |
-| [n0an/ffmpeg-skill](https://github.com/n0an/ffmpeg-skill) | MIT | video | ffmpeg |
+| [n0an/ffmpeg-skill](https://github.com/n0an/ffmpeg-skill) | MIT | video | ffmpeg (bundled copy for now) |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | design | ui-ux-pro-max |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | design | impeccable |
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | not stated in the repo (Remotion itself has its own license) | video | remotion-best-practices |

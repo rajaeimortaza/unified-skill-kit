@@ -5,7 +5,7 @@
 `install.sh` and `uninstall.sh` are plain bash; read them before running. They:
 
 - download skills only from the repositories listed in `core/skills.txt` and `modules/*/skills.txt`, through the open-source [`skills`](https://github.com/vercel-labs/skills) CLI (`npx skills@latest add <repo> --skill <name>`);
-- copy the kit's own routers and bundled skills into your agent's skills folder, backing up anything they replace to `<agent folder>/unified-skill-kit/backups/`;
+- copy the kit's own routers and bundled skills (three ECC skills and a fixed copy of ffmpeg, see CREDITS.md) into your agent's skills folder, backing up anything they replace to `<agent folder>/unified-skill-kit/backups/`;
 - write one block between `<!-- unified-skill-kit:start -->` and `<!-- unified-skill-kit:end -->` in your rules file (CLAUDE.md, GEMINI.md or AGENTS.md). Nothing outside the markers is changed;
 - with `--lean` (Claude Code), add `skillOverrides` entries and the Concise output style to `settings.json`, never overriding a value you set.
 

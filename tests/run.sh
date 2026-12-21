@@ -156,6 +156,7 @@ check "Claude Code update exits 0, keeps port, modules and lean" '[ $rc -eq 0 ] 
 check "all $ALL3 skills of the three recorded modules present after update" "[ \$(ls -d \"\$C\"/skills/*/ | wc -l) -eq $ALL3 ] && [ ! -e \"\$C/skills/remotion-render\" ]"
 check "lean entries: new added, retired dropped, user setting kept" 'node -e "const s=require(process.argv[1]);const o=s.skillOverrides;process.exit(o[\"modern-web-guidance\"]===\"name-only\" && o[\"hyperframes\"]===\"name-only\" && !(\"remotion-captions\" in o) && s.model===\"opus\" && s.outputStyle===\"Concise\" ? 0 : 1)" "$C/settings.json"'
 check "bundled ECC skills and routers replaced, 2.0 copies backed up" 'grep -q "794513a" "$C/skills/design-router/CATALOG.md" && ls "$C/unified-skill-kit/backups/" | grep -q "^security-review-" && ls "$C/unified-skill-kit/backups/" | grep -q "^video-router-"'
+check "downloaded ffmpeg replaced by the kit's fixed copy, old one backed up" '[ -f "$C/skills/ffmpeg/LICENSE" ] && [ ! -L "$C/skills/ffmpeg" ] && grep -q "^description: \"" "$C/skills/ffmpeg/SKILL.md" && ls "$C/unified-skill-kit/backups/" | grep -q "^ffmpeg-"'
 check "Codex still has remotion-render until its own update" '[ -d "$A/remotion-render" ]'
 out="$(bash "$KIT/install.sh" --agent codex --yes 2>&1)"; rc=$?
 check "Codex update: video only, retired gone, hyperframes added" '[ $rc -eq 0 ] && grep -q "^modules video$" "$X/unified-skill-kit/installed" && [ ! -e "$A/remotion-render" ] && [ -f "$A/hyperframes-cli/SKILL.md" ]'
@@ -177,6 +178,19 @@ out="$(bash "$KIT/uninstall.sh" --module dev --all --yes 2>&1)"; rc=$?
 check "removing dev keeps prototype for design" '[ $rc -eq 0 ] && [ ! -e "$C/skills/tdd" ] && [ -f "$C/skills/prototype/SKILL.md" ]'
 bash "$KIT/install.sh" --modules finance --yes >/dev/null 2>&1; check "unknown module refused with the list" '[ $? -eq 2 ]'
 out="$(bash "$KIT/install.sh" --check 2>&1)"; rc=$?; check "--check passes after adding and removing modules" '[ $rc -eq 0 ]'
+
+echo "== I. a failed update keeps the older copy and --check says stale"
+fresh
+bash "$KIT/install.sh" --modules video --yes >/dev/null 2>&1; r1=$?
+out="$(bash "$KIT/install.sh" --check 2>&1)"
+check "video install: ffmpeg comes from the kit" '[ $r1 -eq 0 ] && printf "%s" "$out" | grep -q "ok       ffmpeg   (video, from the kit)" && ! grep -q "^failed" "$C/unified-skill-kit/installed"'
+out="$(MOCK_FAIL_ONE="damionrashford/media-os/ffmpeg-cut-concat" bash "$KIT/install.sh" --yes 2>&1)"; rc=$?
+check "failed download reported, recorded, older copy kept" '[ $rc -eq 1 ] && printf "%s" "$out" | grep -q "Failed: ffmpeg-cut-concat" && grep -q "^failed ffmpeg-cut-concat$" "$C/unified-skill-kit/installed" && [ -e "$C/skills/ffmpeg-cut-concat/SKILL.md" ]'
+out="$(bash "$KIT/install.sh" --check 2>&1)"; rc=$?
+check "--check shows it as stale, not ok, and still passes" '[ $rc -eq 0 ] && printf "%s" "$out" | grep -q "stale    ffmpeg-cut-concat   (video; the last update failed" && ! printf "%s" "$out" | grep -q "ok       ffmpeg-cut-concat" && printf "%s" "$out" | grep -q "1 skill(s) couldn.t be updated"'
+bash "$KIT/install.sh" --yes >/dev/null 2>&1; r2=$?
+out="$(bash "$KIT/install.sh" --check 2>&1)"
+check "next good run clears it" '[ $r2 -eq 0 ] && ! grep -q "^failed" "$C/unified-skill-kit/installed" && printf "%s" "$out" | grep -q "ok       ffmpeg-cut-concat   (video)" && printf "%s" "$out" | grep -q "Everything is installed\."'
 
 printf '\n%s passed, %s failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]

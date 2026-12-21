@@ -148,14 +148,19 @@ check_install() {
     return 1
   fi
   say "Modules: $mods"
-  missing=0
-  for s in $(core_downloads); do
-    if skill_present "$s"; then item "ok       $s   (core)"; else item "MISSING  $s   (core)"; missing=$((missing + 1)); fi
-  done
+  missing=0; stale=0
+  last_failed=" $(record_get failed) "
+  # A download that failed on the last run but left an older copy in place is "stale", not "ok".
+  dl_line() {  # skill label
+    if ! skill_present "$1"; then item "MISSING  $1   ($2)"; missing=$((missing + 1))
+    else case "$last_failed" in
+      *" $1 "*) item "stale    $1   ($2; the last update failed, an older copy is in use)"; stale=$((stale + 1)) ;;
+      *) item "ok       $1   ($2)" ;;
+    esac; fi
+  }
+  for s in $(core_downloads); do dl_line "$s" core; done
   for m in $mods; do
-    for s in $(module_downloads "$m"); do
-      if skill_present "$s"; then item "ok       $s   ($m)"; else item "MISSING  $s   ($m)"; missing=$((missing + 1)); fi
-    done
+    for s in $(module_downloads "$m"); do dl_line "$s" "$m"; done
     for s in $(module_locals "$m"); do
       if skill_present "$s"; then item "ok       $s   ($m, from the kit)"; else item "MISSING  $s   ($m, from the kit)"; missing=$((missing + 1)); fi
     done
@@ -188,7 +193,11 @@ check_install() {
     # shellcheck disable=SC2086
     item "info     token-saver profile: $(node "$KIT_DIR/extras/merge-settings.js" status "$SETTINGS_FILE" $files 2>/dev/null) entries set"
   fi
-  if [ "$missing" -eq 0 ]; then say "Everything is installed."; return 0; fi
+  if [ "$missing" -eq 0 ] && [ "$stale" -eq 0 ]; then say "Everything is installed."; return 0; fi
+  if [ "$missing" -eq 0 ]; then
+    say "Everything is installed, but $stale skill(s) couldn't be updated on the last run (see 'stale'); they still work. Run bash install.sh again later, or see docs/GUIDE.md, Troubleshooting."
+    return 0
+  fi
   say "$missing item(s) missing. Run: bash install.sh --agent $AGENT"
   return 1
 }
@@ -439,7 +448,7 @@ if [ "$LEAN" -eq 1 ]; then
   fi
 fi
 
-record_write "$MODULES" "$PORT" "$LEAN" || OTHER_FAILED=1
+record_write "$MODULES" "$PORT" "$LEAN" "$FAILED" || OTHER_FAILED=1
 
 # ---------------------------------------------------------------------------
 say ""; say "Summary"

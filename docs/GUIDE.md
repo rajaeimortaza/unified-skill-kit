@@ -23,7 +23,7 @@ One kit, one installer and one rules block for **Claude Code, Google Antigravity
 |---|---|---|---|
 | **design** | design-router | websites and app UI: build, redesign, review, polish | 25 downloaded + accessibility, security-review, verification-loop |
 | **ops** | ops-router | network, server and defensive security work, on systems you run or are authorized to test | 25 downloaded |
-| **video** | video-router | planning, editing, color, sound, motion graphics, animation, VFX, subtitles, export | 26 downloaded + 9 studio skills, one per field |
+| **video** | video-router | planning, editing, color, sound, motion graphics, animation, VFX, subtitles, export | 25 downloaded + ffmpeg (bundled) + 9 studio skills, one per field |
 | **dev** (2.2) | dev-router | software work: plans, specs and tickets, module design, test-first building, debugging, code review, PR text, Postgres and Prisma, building skills and MCP servers | 25 downloaded |
 | **writing** (2.2) | writing-router | articles and essays, website copy, editing, content plans, social posts, specs and proposals, workplace updates, resumes, cover letters, LinkedIn, interview prep | 14 downloaded |
 | **business** (2.2) | business-router | taking a product to market: positioning, customer and competitor research, plans, offers, pricing, launch, conversion, onboarding, churn, email, cold outreach, sales collateral, PR, SEO | 27 downloaded |
@@ -201,6 +201,7 @@ A skill another installed module still needs is never removed. Downloaded skills
 | Problem | Fix |
 |---|---|
 | A skill shows MISSING or failed | `npx skills add <repo> --list` shows the names a repo offers today; skills get renamed upstream. Then run the installer again; it's safe to repeat. |
+| `--check` shows **stale** | The last run couldn't update that skill (the summary listed it under "Failed"), so an older copy is still in use and still works. Usually the upstream repository changed; run the installer again later, and if it keeps failing, open an issue on this repo. |
 | GitHub rate limit / 403 | Set `GITHUB_TOKEN` to a token with no scopes and run again. |
 | "start marker without its end marker" | A kit block in your rules file was cut off. Fix or delete it by hand; the installer changes nothing until then. |
 | Old blocks still in the rules file | Run `bash install.sh --agent <agent>` for that agent; `--check` lists what's left. |
